@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b192b">
+<title>YAYA DOCS | Bibliothèque universitaire</title>
+<meta name="description" content="Retrouvez les anciens sujets de CC et SN des étudiants BIOS L1, L2 et L3.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#0b192b;
+  --navy2:#122a43;
+  --gold:#d6ad62;
+  --cream:#f7f5f0;
+  --white:#fff;
+  --muted:#aeb8c5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+
+/* HEADER */
+header{
+  background:var(--navy);
+  color:white;
+  position:sticky;top:0;z-index:20;
+  border-bottom:1px solid #ffffff15;
+}
+.nav{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1.5px}
+.logo span{color:var(--gold)}
+.logo small{
+  display:block;font-size:8px;letter-spacing:2px;
+  color:#b8c1cb;font-weight:500;margin-top:2px
+}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:13px}
+.nav-links a{color:#dce2e9}
+.nav-links a:hover{color:var(--gold)}
+.nav-btn{
+  background:var(--gold);color:var(--navy);
+  padding:11px 19px;border-radius:5px;font-weight:800;
+  font-size:12px
+}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+
+/* HERO */
+.hero{
+  background:var(--navy);
+  color:white;overflow:hidden;
+  padding:70px 0 85px;
+  position:relative;
+}
+.hero::before{
+  content:"";position:absolute;width:500px;height:500px;
+  border:1px solid #d6ad621a;border-radius:50%;
+  right:-200px;top:-220px;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1.05fr;
+  align-items:center;gap:55px;position:relative
+}
+.eyebrow{
+  color:var(--gold);font-size:11px;
+  letter-spacing:3px;font-weight:800;margin-bottom:20px
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,5vw,65px);
+  line-height:1.12;margin-bottom:20px
+}
+.hero h1 span{color:var(--gold)}
+.hero-copy{
+  color:#c1cad4;line-height:1.8;
+  font-size:14px;max-width:480px
+}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn-gold{
+  display:inline-block;background:var(--gold);
+  color:var(--navy);padding:15px 23px;
+  border-radius:5px;font-weight:800;font-size:12px
+}
+.btn-outline{
+  display:inline-block;border:1px solid #ffffff50;
+  color:white;padding:14px 23px;border-radius:5px;
+  font-size:12px;font-weight:700
+}
+.hero-photo{
+  position:relative;height:390px;
+  border-radius:12px;overflow:hidden;
+  border:1px solid #d6ad6250;
+  box-shadow:0 25px 60px #0005
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.photo-label{
+  position:absolute;bottom:16px;left:16px;right:16px;
+  background:#0b192bdc;backdrop-filter:blur(10px);
+  padding:16px;border-left:3px solid var(--gold);
+  font-size:12px;line-height:1.5
+}
+.photo-label strong{display:block;color:var(--gold);margin-bottom:3px}
+
+/* TRUST */
+.trust{
+  background:white;padding:23px 0;
+  border-bottom:1px solid #e9e5dc
+}
+.trust-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;text-align:center
+}
+.trust-item{font-size:12px;font-weight:700}
+.trust-item span{color:#a27b35;font-size:20px;display:block;margin-bottom:5px}
+
+/* LEVELS */
+.catalog{padding:85px 0}
+.section-heading{text-align:center;margin-bottom:42px}
+.section-heading .eyebrow{color:#a27b35}
+.section-heading h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(29px,4vw,42px);margin-bottom:12px
+}
+.section-heading p{font-size:13px;color:#687586;line-height:1.7}
+.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.level-card{
+  background:white;border:1px solid #e9e4d9;
+  border-radius:10px;padding:26px;
+  box-shadow:0 8px 25px #172b3b09;
+  transition:.25s
+}
+.level-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px #172b3b16;
+  border-color:#d6ad62
+}
+.level-top{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:20px
+}
+.level-number{
+  font-family:'Playfair Display',serif;
+  font-size:35px;font-weight:800;color:var(--navy)
+}
+.level-tag{
+  background:#f6f0e4;color:#9b7435;
+  padding:7px 10px;border-radius:4px;
+  font-size:9px;font-weight:800;letter-spacing:1px
+}
+.level-card h3{font-size:15px;margin-bottom:7px}
+.level-card>p{font-size:11px;color:#7c8792;margin-bottom:22px}
+.doc-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.doc-link{
+  border:1px solid #e9e5dc;border-radius:6px;
+  padding:13px 9px;min-height:79px;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:6px;transition:.2s
+}
+.doc-link:hover{background:var(--navy);color:white;border-color:var(--navy)}
+.doc-link strong{font-size:11px}
+.doc-link small{font-size:9px;color:#9a804e}
+.doc-link:hover small{color:var(--gold)}
+.card-footer{
+  margin-top:22px;padding-top:15px;
+  border-top:1px solid #eee9df;
+  display:flex;justify-content:space-between;
+  color:#8b929b;font-size:10px
+}
+
+/* PAYMENT */
+.payment{
+  background:var(--navy);color:white;
+  padding:65px 0
+}
+.payment-grid{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:30px
+}
+.payment h2{
+  font-family:'Playfair Display',serif;
+  font-size:30px;margin-bottom:10px
+}
+.payment p{font-size:12px;color:#b7c2ce;line-height:1.7}
+.payment-methods{display:flex;gap:13px}
+.method{
+  width:145px;padding:18px 14px;
+  background:white;border-radius:8px;
+  text-align:center;color:#172333
+}
+.method strong{font-size:17px;display:block}
+.method small{font-size:9px;color:#6b7580}
+.orange{color:#ed7900}
+.mtn{color:#d5a900}
+
+/* FOOTER */
+footer{background:#071321;color:#c4ccd5;padding:40px 0 20px}
+.footer-main{
+  display:flex;justify-content:space-between;
+  gap:30px;flex-wrap:wrap;padding-bottom:30px
+}
+.footer-main p{font-size:11px;line-height:1.8;color:#9ca8b5;margin-top:12px}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:11px}
+.footer-links a:hover{color:var(--gold)}
+.copyright{
+  border-top:1px solid #ffffff18;padding-top:20px;
+  text-align:center;font-size:10px;color:#8492a1
+}
+.gold{color:var(--gold)}
+
+@media(max-width:800px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .hero{padding:50px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .hero-photo{height:280px}
+  .level-grid{grid-template-columns:1fr}
+  .level-card{padding:23px}
+  .payment-grid{flex-direction:column;align-items:flex-start}
+  .trust-grid{grid-template-columns:1fr}
+  .trust-item{padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">YAYA<span> DOCS</span>
+      <small>BIBLIOTHÈQUE UNIVERSITAIRE</small>
+    </a>
+    <nav class="nav-links">
+      <a href="#accueil">Accueil</a>
+      <a href="#catalogue">Nos documents</a>
+      <a href="#paiement">Paiement</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-btn" href="#catalogue">EXPLORER</a>
+    <button class="menu-btn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">L'EXCELLENCE UNIVERSITAIRE COMMENCE ICI</div>
+      <h1>Votre réussite,<br>notre <span>priorité.</span></h1>
+      <p class="hero-copy">
+        Retrouvez facilement les anciens sujets de CC et de SN
+        des niveaux BIOS L1, L2 et L3. Préparez vos évaluations
+        avec les ressources qu'il vous faut, au même endroit.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-gold" href="#catalogue">DÉCOUVRIR LES DOCUMENTS →</a>
+        <a class="btn-outline" href="#contact">Nous contacter</a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <img
+        src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1100&q=85"
+        alt="Groupe de jeunes étudiants souriants">
+      <div class="photo-label">
+        <strong>BIENVENUE SUR YAYA DOCS</strong>
+        Une bibliothèque numérique pensée pour les étudiants BIOS.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container trust-grid">
+    <div class="trust-item"><span>✦</span>Documents bien classés</div>
+    <div class="trust-item"><span>⌕</span>Recherche simple et rapide</div>
+    <div class="trust-item"><span>✓</span>Paiement mobile sécurisé</div>
+  </div>
+</section>
+
+<section class="catalog" id="catalogue">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">NOTRE BIBLIOTHÈQUE</div>
+      <h2>Choisissez votre niveau</h2>
+      <p>Un niveau, un semestre, un document.<br>
+      Tout est organisé pour vous simplifier la vie.</p>
+    </div>
+
+    <div class="level-grid">
+
+      <article class="level-card">
+        <div class="level-top">
+          <div class="level-number">L1</div>
+          <div class="level-tag">BIOSCIENCES</div>
+        </div>
+        <h3>Première année</h3>
+        <p>Retrouvez vos anciens sujets de première année.</p>
+        <div class="doc-list">
+          <a class="doc-link" href="#contact"><strong>▤ CC</strong><small>Semestre 1</small></a>
+          <a class="doc-link" href="#contact"><strong>▤ SN</strong><small>Semestre 1</small></a>
+          <a class="doc-link" href="#contact"><strong>▤ CC</strong><small>Semestre 2</small></a>
+          <a class="doc-link" href="#contact"><strong>▤ SN</strong><small>Semestre 2</small></a>
+        </div>
+        <div class="card-footer"><span>4 catégories</span><span>BIOS L1 →</span></div>
+      </article>
+
+      <article class="level-card">
+        <div class="level-top">
+          <div class="level-number">L2</div>
+          <div class="level-tag">BIOSCIENCES</div>
+        </div>
+        <h3>Deuxième année</h3>
+        <p>Préparez vos contrôles et examens de L2.</p>
+        <div class="doc-list">
+          <a class="doc-link" href="#contact"><strong>▤ CC</strong><small>Semestre 1</small></a>
+          <a class="doc-link" href="#contact"><strong>▤ SN</strong><small>Semestre 1</small></a>
+          <a class="doc-link" href="#contact"><strong>▤ CC</strong><small>Semestre 2</small></a>
+          <a class="doc-link" href="#contact"><strong>▤ SN</strong><small>Semestre 2</small></a>
+        </div>
+        <div class="card-footer"><span>4 catégories</span><span>BIOS L2 →</span></div>
+      </article>
+
+      <article class="level-card">
+        <div class="level-top">
+          <div class="level-number">L3</div>
+          <div class="level-tag">BIOSCIENCES</div>
+        </div>
+        <h3>Troisième année</h3>
+        <p>Accédez aux ressources de votre niveau.</p>
+        <div class="doc-list">
+          <a class="doc-link" href="#contact"><strong>▤ CC</strong><small>Semestre 1</small></a>
+          <a class="doc-link" href="#contact"><strong>▤ SN</strong><small>Semestre 1</small></a>
+          <a class="doc-link" href="#contact"><strong>▤ CC</strong><small>Semestre 2</small></a>
+          <a class="doc-link" href="#contact"><strong>▤ SN</strong><small>Semestre 2</small></a>
+        </div>
+        <div class="card-footer"><span>4 catégories</span><span>BIOS L3 →</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="payment" id="paiement">
+  <div class="container payment-grid">
+    <div>
+      <div class="eyebrow">SIMPLE ET PRATIQUE</div>
+      <h2>Payez en toute simplicité.</h2>
+      <p>Nous prévoyons deux solutions de paiement mobile<br>
+      adaptées aux étudiants au Cameroun.</p>
+    </div>
+    <div class="payment-methods">
+      <div class="method">
+        <strong class="orange">Orange</strong>
+        <small>MONEY</small>
+      </div>
+      <div class="method">
+        <strong class="mtn">MTN MoMo</strong>
+        <small>MOBILE MONEY</small>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <a href="#" class="logo">YAYA<span> DOCS</span></a>
+        <p>La connaissance à portée de main.<br>
+        Une bibliothèque numérique pour les étudiants BIOS.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#catalogue">Documents</a>
+        <a href="#paiement">Paiement</a>
+        <a href="mailto:contact@yayadocs.com">Contact</a>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 YAYA DOCS — Tous droits réservés.
+      <br><span class="gold">Votre réussite, notre priorité.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
